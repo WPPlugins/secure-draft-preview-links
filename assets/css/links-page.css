@@ -1,0 +1,290 @@
+/**
+ * Preview Links admin page
+ * Uses WP's native .wp-list-table, .nav-tab-wrapper, .button etc.
+ * Only adds what WP doesn't already provide.
+ */
+
+/* ── Tab count badge ───────────────────────────────────────────────── */
+
+.pppe-tab-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #c3c4c7;
+	color: #1d2327;
+	border-radius: 10px;
+	font-size: 11px;
+	font-weight: 600;
+	min-width: 20px;
+	height: 18px;
+	padding: 0 6px;
+	margin-left: 5px;
+	line-height: 1;
+	vertical-align: middle;
+}
+
+.nav-tab-active .pppe-tab-count {
+	background: #2271b1;
+	color: #fff;
+}
+
+/* ── Column widths ─────────────────────────────────────────────────── */
+
+.col-title   { width: 22%; }
+.col-type    { width: 9%;  }
+.col-expiry  { width: 13%; }
+.col-url     { width: 24%; }
+.col-share   { width: 10%; }
+.col-actions { width: 22%; }
+
+/* ── Expired row ───────────────────────────────────────────────────── */
+
+.pppe-row--expired td {
+	opacity: 0.65;
+}
+
+/* ── Post type pill ────────────────────────────────────────────────── */
+
+.pppe-post-type {
+	display: inline-block;
+	background: #f0f0f1;
+	border-radius: 3px;
+	padding: 1px 7px;
+	font-size: 11px;
+	color: #50575e;
+}
+
+/* ── Expiry label ──────────────────────────────────────────────────── */
+
+.pppe-expiry-label         { font-size: 12px; color: #2271b1; }
+.pppe-expiry-label--expired { color: #d63638; }
+
+/* ── Expired badge ─────────────────────────────────────────────────── */
+
+.pppe-badge {
+	display: inline-block;
+	border-radius: 3px;
+	font-size: 10px;
+	font-weight: 600;
+	padding: 1px 6px;
+	margin-left: 5px;
+	vertical-align: middle;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.pppe-badge--expired {
+	background: #fde8e8;
+	color: #d63638;
+	border: 1px solid #f5c6cb;
+}
+
+/* ── URL cell ──────────────────────────────────────────────────────── */
+
+.pppe-url-cell {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+}
+
+.pppe-url-field {
+	flex: 1;
+	min-width: 0;
+	font-size: 11px;
+	background: #f6f7f7;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	padding: 3px 6px;
+	cursor: text;
+	height: 26px;
+	box-sizing: border-box;
+}
+
+.pppe-btn-copy,
+.pppe-btn-open {
+	flex-shrink: 0;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 26px !important;
+	height: 26px !important;
+	padding: 0 !important;
+	min-height: 0 !important;
+}
+
+/* ── Share buttons ─────────────────────────────────────────────────── */
+
+.pppe-share-btns {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.pppe-share-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 3px;
+	text-decoration: none;
+	transition: opacity 0.15s;
+	flex-shrink: 0;
+}
+
+.pppe-share-btn:hover { opacity: 0.82; }
+
+.pppe-share-btn--fb    { background: #1877f2; color: #fff; }
+.pppe-share-btn--x     { background: #000;    color: #fff; }
+.pppe-share-btn--li    { background: #0a66c2; color: #fff; }
+.pppe-share-btn--email { background: #646970; color: #fff; }
+
+.pppe-share-btn svg { display: block; }
+
+/* ── Action buttons ────────────────────────────────────────────────── */
+
+.pppe-action-btns {
+	display: flex;
+	gap: 4px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.pppe-btn-remove {
+	color: #d63638 !important;
+	border-color: #d63638 !important;
+}
+
+.pppe-btn-remove:hover,
+.pppe-btn-remove:focus {
+	background: #d63638 !important;
+	color: #fff !important;
+}
+
+/* ── Inline confirm dialog ─────────────────────────────────────────── */
+
+.pppe-dialog-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba( 0, 0, 0, 0.55 );
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pppe-dialog {
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: 0 4px 24px rgba( 0, 0, 0, 0.22 );
+	padding: 28px 32px 24px;
+	max-width: 440px;
+	width: 90%;
+}
+
+.pppe-dialog-title {
+	font-size: 18px;
+	font-weight: 600;
+	margin: 0 0 10px;
+	color: #1d2327;
+}
+
+.pppe-dialog-body {
+	font-size: 13px;
+	color: #50575e;
+	line-height: 1.6;
+	margin: 0 0 20px;
+}
+
+.pppe-dialog-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+.pppe-btn-danger {
+	background: #d63638 !important;
+	border-color: #d63638 !important;
+	color: #fff !important;
+}
+
+.pppe-btn-danger:hover,
+.pppe-btn-danger:focus {
+	background: #b32d2e !important;
+	border-color: #b32d2e !important;
+}
+
+/* ── Pagination ────────────────────────────────────────────────────── */
+
+.wrap .tablenav {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 8px 0;
+}
+
+.wrap .tablenav .tablenav-pages {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+}
+
+.wrap .tablenav .displaying-num {
+	color: #646970;
+	margin-right: 4px;
+}
+
+.wrap .tablenav .pagination-links a,
+.wrap .tablenav .pagination-links span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 10px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	background: #fff;
+	color: #2271b1;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	line-height: 1;
+	transition: background 0.1s, border-color 0.1s;
+}
+
+.wrap .tablenav .pagination-links a:hover {
+	background: #f0f0f1;
+	border-color: #8c8f94;
+	color: #135e96;
+}
+
+.wrap .tablenav .pagination-links .current {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+	cursor: default;
+}
+
+/* ── Toast ─────────────────────────────────────────────────────────── */
+
+.pppe-toast {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	padding: 10px 18px;
+	border-radius: 4px;
+	font-size: 13px;
+	font-weight: 500;
+	box-shadow: 0 2px 10px rgba( 0, 0, 0, 0.2 );
+	opacity: 0;
+	transform: translateY( 6px );
+	transition: opacity 0.2s, transform 0.2s;
+	pointer-events: none;
+	z-index: 100001;
+}
+
+.pppe-toast--visible  { opacity: 1; transform: translateY( 0 ); }
+.pppe-toast--success  { background: #00a32a; color: #fff; }
+.pppe-toast--error    { background: #d63638; color: #fff; }

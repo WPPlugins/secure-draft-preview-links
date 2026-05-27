@@ -1,0 +1,508 @@
+/**
+ * Secure Draft Preview Links — Admin Styles
+ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   Classic Editor — Publish meta box section
+   ═══════════════════════════════════════════════════════════════════ */
+
+.pppe-section {
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* Top / bottom separator — matches block editor separator */
+.pppe-sep {
+	border: none;
+	border-top: 1px solid #e0e0e0;
+	margin: 8px 0;
+}
+
+/* Checkbox row — same flex layout as block editor */
+.pppe-section .pppe-checkbox-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	padding: 6px 0 8px;
+}
+
+.pppe-section .pppe-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	font-weight: normal;
+	cursor: pointer;
+	margin: 0;
+}
+
+/* Disabled hint — matches block editor .pppe-disabled-hint */
+.pppe-section .pppe-disabled-hint {
+	font-size: 11px;
+	color: #a0a5aa;
+	font-style: italic;
+}
+
+/* Pulsate status text */
+.pppe-section .pppe-status-text {
+	font-size: 12px;
+	font-style: italic;
+}
+
+/* ── Shared URL box (classic + block editor) ─────────────────────── */
+
+/* One-line row: code box + action buttons */
+.pppe-url-box-row {
+	display: flex;
+	align-items: stretch;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	overflow: hidden;
+	background: #f6f7f7;
+	margin-bottom: 4px;
+}
+
+/* Monospace code box — markdown-style, horizontally scrollable, inert */
+.pppe-url-code {
+	flex: 1;
+	min-width: 0;
+	font-family: Consolas, Monaco, 'Courier New', monospace;
+	font-size: 10.5px;
+	color: #1e1e1e;
+	padding: 6px 10px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	white-space: nowrap;
+	display: block;
+	line-height: 1.6;
+	user-select: all;
+	cursor: default;
+	border: none;
+	pointer-events: none;
+	scrollbar-width: thin;
+	scrollbar-color: #555 #1e1e1e;
+}
+
+.pppe-url-code::-webkit-scrollbar {
+	height: 3px;
+}
+
+.pppe-url-code::-webkit-scrollbar-track {
+	background: #1e1e1e;
+}
+
+.pppe-url-code::-webkit-scrollbar-thumb {
+	background: #555;
+	border-radius: 2px;
+}
+
+/* Action buttons (copy + open) flush right */
+.pppe-url-box-actions {
+	display: flex;
+	border-left: 1px solid #c3c4c7;
+	flex-shrink: 0;
+}
+
+/* Shared icon button style */
+.pppe-url-action-btn,
+.pppe-url-action-btn.components-button {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 0 8px !important;
+	min-width: 30px !important;
+	height: auto !important;
+	background: #f6f7f7 !important;
+	border: none !important;
+	border-left: 1px solid #c3c4c7 !important;
+	color: #646970 !important;
+	cursor: pointer;
+	text-decoration: none;
+	line-height: 1;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+}
+
+.pppe-url-action-btn:first-child,
+.pppe-url-action-btn.components-button:first-child {
+	border-left: none !important;
+}
+
+.pppe-url-action-btn:hover,
+.pppe-url-action-btn.components-button:hover {
+	background: #e8e8e8 !important;
+	color: #1d2327 !important;
+}
+
+.pppe-url-action-btn svg,
+.pppe-url-action-btn .dashicons {
+	display: block;
+	pointer-events: none;
+	font-size: 14px !important;
+	width: 14px !important;
+	height: 14px !important;
+	line-height: 1 !important;
+}
+
+/* Description below the box */
+.pppe-url-description,
+.pppe-url-desc {
+	display: block;
+	font-size: 11px;
+	color: #646970;
+	margin-top: 3px !important;
+	margin-bottom: 0 !important;
+}
+
+/* "Generate new link" — underlined text, same in both editors */
+.pppe-text-btn,
+.pppe-text-btn-block.components-button {
+	background: none !important;
+	border: none !important;
+	box-shadow: none !important;
+	font-size: 11px !important;
+	color: #757575 !important;
+	text-decoration: underline !important;
+	cursor: pointer;
+	line-height: 1.5 !important;
+	height: auto !important;
+	min-height: 0 !important;
+}
+
+.pppe-text-btn:hover,
+.pppe-text-btn-block.components-button:hover {
+	color: #1d2327 !important;
+	background: none !important;
+}
+
+/* Disable / regen confirm bars */
+.pppe-section .pppe-confirm-bar {
+	margin-top: 10px;
+	margin-bottom: 6px;
+}
+
+.pppe-section .pppe-confirm-bar .pppe-confirm-msg {
+	margin-bottom: 8px;
+}
+
+.pppe-section .pppe-btn-danger-classic {
+	background: #d63638 !important;
+	border-color: #d63638 !important;
+	color: #fff !important;
+}
+
+.pppe-section .pppe-btn-danger-classic:hover {
+	background: #b32d2e !important;
+	border-color: #b32d2e !important;
+}
+
+/* Inline link feedback */
+.pppe-section .pppe-link-msg {
+	margin-top: 8px;
+	padding: 8px 10px;
+	border-radius: 3px;
+	font-size: 12px;
+}
+
+.pppe-section .pppe-link-msg--success { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+.pppe-section .pppe-link-msg--error   { background: #fde8e8; border: 1px solid #f5c6cb; color: #721c24; }
+.pppe-section .pppe-link-msg--warning { background: #fff8e5; border: 1px solid #f0b849; color: #856404; }
+
+/* Expiry section */
+#pppe-expiry-section .pppe-enabled-content {
+	margin-top: 0;
+	padding-top: 12px;
+	border-top: 1px solid #e0e0e0;
+}
+
+.pppe-section .pppe-expiry-label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: 500;
+	font-size: 12px;
+}
+
+#pppe-expiry-type {
+	width: 100%;
+	max-width: 300px;
+}
+
+/* Expiry display text */
+.pppe-section .pppe-expiry-display {
+	margin-top: 6px;
+	font-size: 12px;
+	color: #757575;
+}
+
+/* Custom time heading */
+.pppe-section .pppe-custom-label {
+	margin: 10px 0 6px;
+	font-weight: 500;
+	font-size: 12px;
+}
+
+/* D / H / M row */
+.pppe-section .pppe-dhm-row {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+	margin-top: 8px;
+}
+
+.pppe-section .pppe-dhm-field {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.pppe-section .pppe-dhm-label {
+	font-size: 11px;
+	font-weight: 600;
+	margin-bottom: 4px;
+	display: block;
+}
+
+.pppe-section .pppe-dhm-input {
+	width: 100%;
+	padding: 6px 4px;
+	font-size: 13px;
+	border: 1px solid #8c8f94;
+	border-radius: 3px;
+	text-align: center;
+	box-sizing: border-box;
+	-moz-appearance: textfield;
+	background: #fff;
+}
+
+.pppe-section .pppe-dhm-input::-webkit-inner-spin-button,
+.pppe-section .pppe-dhm-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+.pppe-section .pppe-dhm-input:focus {
+	outline: 2px solid #007cba;
+	outline-offset: -2px;
+}
+
+.pppe-section .pppe-dhm-input--error { border-color: #d63638 !important; }
+
+/* D/H/M error message */
+.pppe-section .pppe-dhm-error {
+	margin-top: 8px;
+	padding: 8px 10px;
+	background: #fde8e8;
+	border: 1px solid #f5c6cb;
+	border-radius: 3px;
+	color: #721c24;
+	font-size: 12px;
+}
+
+/* Saved / error message */
+.pppe-section .pppe-saved-msg {
+	margin-top: 8px;
+	padding: 6px 10px;
+	border-radius: 3px;
+	font-size: 12px;
+}
+
+.pppe-section .pppe-saved-msg--success { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+.pppe-section .pppe-saved-msg--error   { background: #fde8e8; border: 1px solid #f5c6cb; color: #721c24; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Block Editor — PluginPostStatusInfo row
+   ═══════════════════════════════════════════════════════════════════ */
+
+/*
+ * Force the row to stack vertically — target all WP version class variants.
+ */
+.pppe-status-info,
+.pppe-status-info.editor-post-panel__row,
+.pppe-status-info.components-panel__row {
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	width: 100%;
+	padding: 0 !important;
+}
+
+/* Top / bottom separator lines */
+.pppe-separator {
+	width: 100%;
+	height: 1px;
+	background: #e0e0e0;
+}
+
+.pppe-separator--top  { margin-bottom: 10px; }
+.pppe-separator--bottom { margin-top: 10px; }
+
+/* Checkbox row — label and hint on the same line */
+.pppe-checkbox-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	flex-wrap: wrap;
+}
+
+/* Keep the CheckboxControl itself inline */
+.pppe-checkbox-row .components-checkbox-control {
+	margin: 0 !important;
+	flex-shrink: 0;
+}
+
+.pppe-checkbox-row .components-checkbox-control__label {
+	white-space: nowrap;
+}
+
+/* Greyed-out hint when disabled */
+.pppe-disabled-hint {
+	font-size: 11px;
+	color: #a0a5aa;
+	font-style: italic;
+}
+
+/* Inline spinner (replaces checkbox while loading) */
+.pppe-spinner-inline {
+	display: flex;
+	align-items: center;
+	height: 24px;
+}
+
+/* Inline save / status message */
+.pppe-inline-msg {
+	font-size: 12px;
+	margin: 4px 16px 0 !important;
+}
+
+.pppe-inline-msg--saved {
+	color: #00a32a;
+}
+
+/* Classic editor enabled content wrapper */
+.pppe-section .pppe-enabled-content {
+	padding: 0 2px;
+	margin-top: 8px;
+}
+
+.pppe-section .pppe-url-row {
+	margin-bottom: 10px;
+}
+
+.pppe-section .pppe-link-btns {
+	margin-top: 6px;
+	margin-bottom: 4px;
+}
+
+/* Block editor enabled content */
+.pppe-enabled-content {
+	width: 100%;
+	margin-top: 8px;
+}
+
+.pppe-enabled-content .pppe-url-box-row {
+	margin-bottom: 4px;
+}
+
+.pppe-enabled-content .pppe-link-btns,
+.pppe-enabled-content .pppe-regen-btn {
+	margin-top: 6px;
+}
+
+/* Inline confirm bar */
+.pppe-confirm-bar {
+	width: 100%;
+	background: #fff8e5;
+	border: 1px solid #f0b849;
+	border-radius: 2px;
+	padding: 10px 12px;
+	margin: 6px 0 0;
+	box-sizing: border-box;
+	flex-basis: 100%;
+}
+
+.pppe-confirm-msg {
+	font-size: 12px;
+	color: #1d2327;
+	margin: 0 0 8px !important;
+	line-height: 1.5;
+}
+
+.pppe-confirm-actions {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+/* Expiry section */
+.pppe-expiry-section {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #e0e0e0;
+	width: 100%;
+}
+
+/* Expiry display text */
+.pppe-expiry-display {
+	font-size: 12px;
+	color: #757575;
+	margin: 6px 0 0 !important;
+}
+
+.pppe-expiry-display--expired {
+	color: #d63638;
+	font-weight: 500;
+}
+
+/* D / H / M row */
+.pppe-dhm-row {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+	margin-top: 8px;
+}
+
+.pppe-dhm-field {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.pppe-dhm-label {
+	font-size: 11px;
+	font-weight: 500;
+	color: #1e1e1e;
+	margin-bottom: 4px;
+	display: block;
+}
+
+.pppe-dhm-input {
+	width: 100%;
+	padding: 6px 4px;
+	font-size: 13px;
+	border: 1px solid #949494;
+	border-radius: 2px;
+	background: #fff;
+	text-align: center;
+	box-sizing: border-box;
+	-moz-appearance: textfield;
+}
+
+.pppe-dhm-input::-webkit-inner-spin-button,
+.pppe-dhm-input::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+}
+
+.pppe-dhm-input:focus {
+	outline: 2px solid #007cba;
+	outline-offset: -2px;
+}
+
+/* Error state on D/H/M inputs */
+.pppe-dhm-input--error {
+	border-color: #d63638 !important;
+	outline: none;
+}
+
+/* Warning notice for empty D/H/M */
+.pppe-dhm-notice.components-notice {
+	margin: 8px 0 0 !important;
+	padding: 8px 12px !important;
+	font-size: 12px;
+}
