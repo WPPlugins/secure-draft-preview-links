@@ -2,9 +2,9 @@
 Contributors:      savedprompt
 Tags:              preview, draft, share, preview-link, public
 Requires at least: 6.5
-Tested up to:      6.9
+Tested up to:      7.0.2
 Requires PHP:      8.0
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ Go to **Preview Links** in the WordPress admin sidebar. It shows all active and 
 
 == Changelog ==
 
+= 1.0.1 =
+* Tested up to WordPress 7.0.2.
+
 = 1.0.0 =
 * Initial release.
 * Secure token generation using `random_bytes()` with `hash_equals()` validation.
@@ -136,6 +139,9 @@ Go to **Preview Links** in the WordPress admin sidebar. It shows all active and 
 * Disabled state with contextual hints for published posts and unsaved drafts.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Tested up to WordPress 7.0.2.
 
 = 1.0.0 =
 Initial release.
