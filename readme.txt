@@ -4,7 +4,7 @@ Tags:              preview, draft, share, preview-link, public
 Requires at least: 6.5
 Tested up to:      7.2
 Requires PHP:      8.0
-Stable tag:        1.0.2
+Stable tag:        1.1.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,13 @@ Go to **Preview Links** in the WordPress admin sidebar. It shows all active and 
 
 == Changelog ==
 
+= 1.1.0 =
+* Added published status badge for published posts.
+* Added expiry editing on the Expired tab, allowing links to be reactivated.
+* Links now move between Active and Expired tabs live — no page reload required.
+* Added QR code modal for sharing preview links QR.
+* Improved share dropdown UX.
+
 = 1.0.2 =
 * Tested up to WordPress 7.2.
 
@@ -142,6 +149,9 @@ Go to **Preview Links** in the WordPress admin sidebar. It shows all active and 
 * Disabled state with contextual hints for published posts and unsaved drafts.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Preview Links page UI improvements: published status badge, expiry editing on the Expired tab, live tab switching, QR code feature, and improved share dropdown.
 
 = 1.0.1 =
 Tested up to WordPress 7.0.2.

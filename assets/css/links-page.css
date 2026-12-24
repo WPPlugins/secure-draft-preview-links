@@ -4,6 +4,47 @@
  * Only adds what WP doesn't already provide.
  */
 
+/* ── Page header ───────────────────────────────────────────────────── */
+
+.pppe-page-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 16px 0 4px;
+}
+
+.pppe-page-icon {
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+	color: #2271b1;
+}
+
+.pppe-page-title {
+	margin: 0;
+	font-size: 23px;
+	font-weight: 600;
+	color: #1d2327;
+	line-height: 1.3;
+}
+
+.pppe-doc-link {
+	margin-left: auto;
+	font-size: 12px;
+	color: #646970;
+	text-decoration: none;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	padding: 3px 10px;
+	background: #fff;
+	transition: border-color 0.15s, color 0.15s;
+}
+
+.pppe-doc-link:hover {
+	border-color: #2271b1;
+	color: #2271b1;
+}
+
 /* ── Tab count badge ───────────────────────────────────────────────── */
 
 .pppe-tab-count {
@@ -28,19 +69,35 @@
 	color: #fff;
 }
 
-/* ── Column widths ─────────────────────────────────────────────────── */
+/* ── Column widths (4-column layout) ───────────────────────────────── */
 
-.col-title   { width: 22%; }
-.col-type    { width: 9%;  }
-.col-expiry  { width: 13%; }
-.col-url     { width: 24%; }
-.col-share   { width: 10%; }
-.col-actions { width: 22%; }
+.col-title   { width: 28%; }
+.col-expiry  { width: 18%; }
+.col-url     { width: 28%; }
+.col-actions { width: 26%; }
+
+/* ── Row padding ───────────────────────────────────────────────────── */
+
+.wp-list-table td,
+.wp-list-table th {
+	padding: 14px 12px;
+}
 
 /* ── Expired row ───────────────────────────────────────────────────── */
 
 .pppe-row--expired td {
-	opacity: 0.65;
+	opacity: 0.5;
+}
+
+.pppe-row--expired .col-title a {
+	font-style: italic;
+}
+
+/* ── Expiring-soon row ─────────────────────────────────────────────── */
+
+.pppe-row--expiring-soon .pppe-expiry-label {
+	color: #d63638 !important;
+	font-weight: 600;
 }
 
 /* ── Post type pill ────────────────────────────────────────────────── */
@@ -52,14 +109,11 @@
 	padding: 1px 7px;
 	font-size: 11px;
 	color: #50575e;
+	margin-left: 5px;
+	vertical-align: middle;
 }
 
-/* ── Expiry label ──────────────────────────────────────────────────── */
-
-.pppe-expiry-label         { font-size: 12px; color: #2271b1; }
-.pppe-expiry-label--expired { color: #d63638; }
-
-/* ── Expired badge ─────────────────────────────────────────────────── */
+/* ── Badges ────────────────────────────────────────────────────────── */
 
 .pppe-badge {
 	display: inline-block;
@@ -77,6 +131,35 @@
 	background: #fde8e8;
 	color: #d63638;
 	border: 1px solid #f5c6cb;
+}
+
+.pppe-badge--published {
+	background: #edfaef;
+	color: #1a7f37;
+	border: 1px solid #b7e4c0;
+}
+
+/* ── Expiry label ──────────────────────────────────────────────────── */
+
+.pppe-expiry-label          { font-size: 12px; color: #2271b1; }
+.pppe-expiry-label--expired { color: #d63638; }
+.pppe-expiry-label--soon    { color: #d63638; font-weight: 600; }
+.pppe-expiry-label--never   { color: #646970; }
+
+/* ── Expiry progress bar ───────────────────────────────────────────── */
+
+.pppe-expiry-bar-wrap {
+	margin-top: 5px;
+	height: 4px;
+	background: #e2e4e7;
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.pppe-expiry-bar {
+	height: 100%;
+	border-radius: 2px;
+	transition: width 0.3s;
 }
 
 /* ── URL cell ──────────────────────────────────────────────────────── */
@@ -112,35 +195,6 @@
 	min-height: 0 !important;
 }
 
-/* ── Share buttons ─────────────────────────────────────────────────── */
-
-.pppe-share-btns {
-	display: flex;
-	gap: 4px;
-	align-items: center;
-}
-
-.pppe-share-btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 26px;
-	height: 26px;
-	border-radius: 3px;
-	text-decoration: none;
-	transition: opacity 0.15s;
-	flex-shrink: 0;
-}
-
-.pppe-share-btn:hover { opacity: 0.82; }
-
-.pppe-share-btn--fb    { background: #1877f2; color: #fff; }
-.pppe-share-btn--x     { background: #000;    color: #fff; }
-.pppe-share-btn--li    { background: #0a66c2; color: #fff; }
-.pppe-share-btn--email { background: #646970; color: #fff; }
-
-.pppe-share-btn svg { display: block; }
-
 /* ── Action buttons ────────────────────────────────────────────────── */
 
 .pppe-action-btns {
@@ -159,6 +213,258 @@
 .pppe-btn-remove:focus {
 	background: #d63638 !important;
 	color: #fff !important;
+}
+
+/* ── Share dropdown ─────────────────────────────────────────────────── */
+
+.pppe-share-dropdown {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.pppe-share-menu {
+	position: absolute;
+	top: calc( 100% + 4px );
+	left: 0;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 4px 12px rgba( 0, 0, 0, 0.15 );
+	z-index: 9999;
+	min-width: 170px;
+	padding: 4px 0;
+	overflow: visible;
+}
+
+.pppe-share-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 12px;
+	font-size: 12px;
+	color: #1d2327;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background 0.1s;
+}
+
+button.pppe-share-menu-item {
+	background: none;
+	border: none;
+	cursor: pointer;
+	width: 100%;
+	text-align: left;
+	font-size: inherit;
+	font-family: inherit;
+}
+
+.pppe-share-menu-item:hover {
+	background: #f0f0f1;
+	color: #1d2327;
+}
+
+.pppe-share-menu-item svg {
+	flex-shrink: 0;
+}
+
+.pppe-share-menu-divider {
+	border: none;
+	border-top: 1px solid #e0e0e0;
+	margin: 4px 0;
+}
+
+/* ── QR button ──────────────────────────────────────────────────────── */
+
+.pppe-btn-qr {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 4px;
+	border: none;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: opacity 0.15s, transform 0.1s;
+	padding: 0;
+	vertical-align: middle;
+	box-sizing: border-box;
+	background: #2271b1;
+	color: #fff;
+}
+
+.pppe-btn-qr:hover {
+	opacity: 0.85;
+	transform: translateY( -1px );
+}
+
+.pppe-btn-qr svg {
+	flex-shrink: 0;
+}
+
+/* When .pppe-btn-qr is inside the share menu it must look like the other items */
+.pppe-share-menu .pppe-btn-qr {
+	background: none;
+	color: #1d2327;
+	border: none;
+	width: 100%;
+	height: auto;
+	border-radius: 0;
+	padding: 7px 12px;
+	transform: none;
+	opacity: 1;
+	justify-content: flex-start;
+	font-size: 12px;
+	font-family: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.pppe-share-menu .pppe-btn-qr:hover {
+	background: #f0f0f1;
+	color: #1d2327;
+	opacity: 1;
+	transform: none;
+}
+
+.pppe-share-menu .pppe-btn-qr svg {
+	color: #50575e;
+	flex-shrink: 0;
+}
+
+/* ── Inline expiry edit panel ──────────────────────────────────────── */
+
+.pppe-row.is-editing td {
+	background: #f0f6fc !important;
+	border-bottom: none !important;
+}
+
+.pppe-row.is-editing td:first-child {
+	border-left: 3px solid #2271b1;
+}
+
+.pppe-expiry-panel > td {
+	background: #f0f6fc;
+	border-top: none;
+	border-bottom: 2px solid #c3c4c7;
+	padding: 0 !important;
+}
+
+.pppe-expiry-panel > td:first-child {
+	border-left: 3px solid #2271b1;
+}
+
+.pppe-expiry-panel-cell {
+	padding: 0 !important;
+}
+
+.pppe-expiry-panel-inner {
+	padding: 14px 16px 16px;
+	background: #f0f6fc;
+}
+
+.pppe-expiry-panel-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.pppe-expiry-panel-row:last-child {
+	margin-bottom: 0;
+}
+
+.pppe-expiry-panel-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #1d2327;
+	min-width: 90px;
+}
+
+.pppe-expiry-type-select {
+	font-size: 12px;
+}
+
+.pppe-expiry-duration-inputs {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.pppe-duration-unit {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	color: #50575e;
+}
+
+.pppe-duration-unit input[type="number"] {
+	width: 60px;
+}
+
+.pppe-expiry-preview-row {
+	font-size: 12px;
+}
+
+.pppe-expiry-preview-text {
+	color: #2271b1;
+	font-weight: 500;
+}
+
+.pppe-expiry-panel-actions {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.pppe-btn-cancel-expiry {
+	font-size: 12px;
+	color: #50575e;
+	text-decoration: none;
+	display: inline-block;
+	padding: 4px 10px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.pppe-btn-cancel-expiry:hover {
+	border-color: #8c8f94;
+	color: #1d2327;
+}
+
+.pppe-btn-cancel-expiry:hover {
+	color: #d63638;
+	text-decoration: underline;
+}
+
+/* ── Empty state ───────────────────────────────────────────────────── */
+
+.pppe-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 56px 20px;
+	text-align: center;
+}
+
+.pppe-empty-icon {
+	font-size: 48px;
+	width: 48px;
+	height: 48px;
+	color: #c3c4c7;
+	margin-bottom: 12px;
+}
+
+.pppe-empty-msg {
+	font-size: 14px;
+	color: #646970;
+	margin: 0;
 }
 
 /* ── Inline confirm dialog ─────────────────────────────────────────── */
@@ -288,3 +594,85 @@
 .pppe-toast--visible  { opacity: 1; transform: translateY( 0 ); }
 .pppe-toast--success  { background: #00a32a; color: #fff; }
 .pppe-toast--error    { background: #d63638; color: #fff; }
+
+/* ── QR code modal ─────────────────────────────────────────────────── */
+
+.pppe-qr-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba( 0, 0, 0, 0.45 );
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pppe-qr-modal {
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 8px 40px rgba( 0, 0, 0, 0.18 );
+	padding: 28px 32px 24px;
+	max-width: 340px;
+	width: 90%;
+	position: relative;
+	text-align: center;
+}
+
+.pppe-qr-close {
+	position: absolute;
+	top: 10px;
+	right: 12px;
+	background: none;
+	border: none;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	color: #646970;
+	padding: 4px 6px;
+	border-radius: 3px;
+	transition: color 0.15s, background 0.15s;
+}
+
+.pppe-qr-close:hover {
+	color: #1d2327;
+	background: #f0f0f1;
+}
+
+.pppe-qr-modal-title {
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 16px;
+	color: #1d2327;
+	padding-right: 24px;
+}
+
+.pppe-qr-image-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 20px;
+	background: #f8f9fa;
+	border: 1px solid #e2e4e7;
+	border-radius: 6px;
+	padding: 16px;
+}
+
+.pppe-qr-image-wrap img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+#pppe-qr-canvas {
+	display: block;
+	margin: 0 auto;
+	width: 256px;
+	height: 256px;
+	image-rendering: pixelated;
+}
+
+.pppe-qr-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+}
