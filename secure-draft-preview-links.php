@@ -3,7 +3,7 @@
  * Plugin Name:       Secure Draft Preview Links
  * Plugin URI:        https://wordpress.org/plugins/secure-draft-preview-links/
  * Description:       Share draft posts with anyone via a secure, time-limited preview link. Works with both the Block Editor and Classic Editor.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            savedprompt
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PPPE_VERSION',          '1.0.1' );
+define( 'PPPE_VERSION',          '1.0.2' );
 define( 'PPPE_PLUGIN_DIR',       plugin_dir_path( __FILE__ ) );
 define( 'PPPE_PLUGIN_URL',       plugin_dir_url( __FILE__ ) );
 define( 'PPPE_TOKEN_META',       '_pppe_token' );

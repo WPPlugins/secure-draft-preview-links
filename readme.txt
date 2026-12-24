@@ -2,9 +2,9 @@
 Contributors:      savedprompt
 Tags:              preview, draft, share, preview-link, public
 Requires at least: 6.5
-Tested up to:      7.0.2
+Tested up to:      7.2
 Requires PHP:      8.0
-Stable tag:        1.0.1
+Stable tag:        1.0.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ Go to **Preview Links** in the WordPress admin sidebar. It shows all active and 
 5. Confirmation dialog before generating a new link.
 
 == Changelog ==
+
+= 1.0.2 =
+* Tested up to WordPress 7.2.
 
 = 1.0.1 =
 * Tested up to WordPress 7.0.2.
